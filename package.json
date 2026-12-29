@@ -1,0 +1,15 @@
+{
+  "name": "hinkaldesk-bnb",
+  "version": "1.0.0",
+  "description": "HinkalDesk — BNB Chain Private Transactions, Live GCP AMD SEV Enclave Verifier & @hinkal/mcp AI-Agent Checkout Workbench",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "mcp": "node mcp/hinkaldesk-mcp-server.mjs",
+    "verify": "node sdk/verify-hinkal-bsc.mjs"
+  },
+  "dependencies": {
+    "@hinkal/common": "^0.4.2",
+    "@hinkal/mcp": "^0.0.8"
+  }
+}
