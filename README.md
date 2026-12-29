@@ -29,8 +29,8 @@ HinkalDesk is a focused, end-to-end BNB Chain (`Chain 56`) private checkout, cre
    - **Public → Public (Private Routing)** (`POST /private-send`) — zero-friction private checkout breaking the BscScan sender→recipient graph
 4. **AI-Agent `@hinkal/mcp@0.0.8` Companion Workbench (`mcp/hinkaldesk-mcp-server.mjs`):**
    - Interactive JSON-RPC 2.0 MCP tool tester with policy-cap guards, live token/attestation tools, and copyable Claude/Cursor/Antigravity config.
-5. **12/12 Live Browser Verification Suite:**
-   - Runs real assertions against BSC Mainnet RPC, `api.hinkal.io`, hardware attestation nonce matching, WebCrypto ECDSA request signing (`x-hinkal-request-signature`), all 4 flow compilers, and MCP schemas.
+5. **12/12 Live Browser Verification Suite + Type-Safe Viem Client (`sdk/viem-hinkal-bsc.ts`):**
+   - Runs real assertions against BSC Mainnet RPC, `api.hinkal.io`, hardware attestation nonce matching, WebCrypto ECDSA request signing (`x-hinkal-request-signature`), all 4 flow compilers, and MCP schemas, plus an `as const` ABI / `BigInt` / EIP-6963 Viem TypeScript client.
 
 ## Transparency on Execution Modes
 
