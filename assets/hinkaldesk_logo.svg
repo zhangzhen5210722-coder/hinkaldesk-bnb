@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#0f292e"/>
+      <stop offset="100%" stop-color="#070b12"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="55%" stop-color="#f0b90b"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+    <linearGradient id="zk" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="24" fill="url(#bg)"/>
+  <path d="M64 14 L106 30 V63 C106 89 88 107 64 116 C40 107 22 89 22 63 V30 Z" fill="#0b1322" stroke="url(#gold)" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M64 24 L97 37 V62 C97 82 83 97 64 105 C45 97 31 82 31 62 V37 Z" fill="none" stroke="url(#zk)" stroke-width="2" stroke-opacity="0.7"/>
+  <path d="M35 48 H44 M84 48 H93 M35 72 H43 M85 72 H93" stroke="#22d3ee" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="44" cy="48" r="2.5" fill="#10b981"/>
+  <circle cx="84" cy="48" r="2.5" fill="#10b981"/>
+  <text x="64" y="75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="900" font-size="34" fill="#eef4ff" stroke="#22d3ee" stroke-width="1">HD</text>
+</svg>
