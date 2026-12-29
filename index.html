@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HinkalDesk — BNB Chain Private Transactions, Enclave Verifier &amp; @hinkal/mcp Workbench</title>
+  <link rel="icon" type="image/svg+xml" href="assets/hinkaldesk_logo.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <img src="assets/hinkaldesk_logo.svg" alt="HinkalDesk" class="brand-logo" />
+        <div>
+          <div class="brand-row">
+            <h1>HinkalDesk</h1>
+            <span class="pill gold">BNB Chain Mainnet (56)</span>
+            <span class="pill green" id="enclaveStatusPill">Enclave: Probing...</span>
+          </div>
+          <p class="subtitle">Private Creator Payouts, Merchant Checkout &amp; <code>@hinkal/mcp</code> Agent Workbench powered by Hinkal SDK + Live GCP AMD SEV Attestation</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span class="pill muted" id="walletPill">Wallet: Read-Only Mode</span>
+        <button class="btn primary" id="connectWalletBtn" type="button">Connect MetaMask (BSC 56)</button>
+        <button class="btn" id="refreshLiveBtn" type="button">Re-Verify Live Stack</button>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="mainnet" type="button">1. Live BSC Mainnet &amp; AMD SEV Enclave</button>
+      <button class="tab" data-tab="flows" type="button">2. All 4 Private Payment Flows</button>
+      <button class="tab" data-tab="mcp" type="button">3. @hinkal/mcp Agent &amp; Privacy Model</button>
+      <button class="tab" data-tab="tests" type="button">4. Live Verification Suite (12/12)</button>
+    </nav>
+
+    <!-- TAB 1: LIVE BSC MAINNET & ENCLAVE -->
+    <section class="panel active" id="tab-mainnet">
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-label">BNB Chain Mainnet Block</div>
+          <div class="kpi-val" id="kpiBlock">Loading...</div>
+          <div class="kpi-sub" id="kpiRpc">Chain ID 56 · Live RPC</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Hinkal BSC Contracts</div>
+          <div class="kpi-val green" id="kpiContracts">0 / 4</div>
+          <div class="kpi-sub">Hinkal · Wallet · Helper · Wrapper</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Live BSC Shielded Tokens</div>
+          <div class="kpi-val gold" id="kpiTokens">—</div>
+          <div class="kpi-sub" id="kpiChains">via api.hinkal.io</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Confidential VM Attestation</div>
+          <div class="kpi-val cyan" id="kpiHwModel">Probing...</div>
+          <div class="kpi-sub" id="kpiSecBoot">Nonce-bound GCP AMD SEV JWT</div>
+        </div>
+      </div>
+
+      <div class="split-2">
+        <div class="card">
+          <div class="card-head">
+            <h2>Live BNB Smart Chain Mainnet (Chain 56) Contracts</h2>
+            <span class="badge green" id="contractsSyncBadge">Cross-checked vs api.hinkal.io</span>
+          </div>
+          <table class="tbl">
+            <thead>
+              <tr><th>Contract</th><th>BSC Mainnet Address</th><th>Runtime Size</th><th>Status</th></tr>
+            </thead>
+            <tbody id="contractsTbody">
+              <tr><td colspan="4" class="muted">Querying BSC Mainnet RPC...</td></tr>
+            </tbody>
+          </table>
+          <div class="token-bar">
+            <div class="token-bar-head">
+              <strong>Live Shielded BSC Tokens (<code>GET /supported-tokens</code>)</strong>
+              <input id="tokenFilter" class="input-sm" type="text" placeholder="Filter BNB, USDT, USDC, FDUSD..." />
+            </div>
+            <div class="token-chips" id="tokenChips"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>Live GCP Confidential Space Attestation</h2>
+            <button class="btn sm" id="refreshAttestBtn" type="button">Fresh Nonce Probe</button>
+          </div>
+          <p class="hint">Calls <code>GET https://api.hinkal.io/attestation?nonce=&lt;random&gt;</code> directly from your browser and decodes the live RS256 hardware attestation JWT proving the enclave runs inside AMD SEV with debugging disabled.</p>
+          <div class="kv-list" id="attestKv">
+            <div class="kv"><span>Status</span><span>Fetching hardware attestation...</span></div>
+          </div>
+          <div class="codebox-label">Hardware-Attested Enclave Signing Public Key (<code>aud</code>) &amp; Response Signature Header</div>
+          <pre class="codebox" id="attestPubKey">Waiting for live attestation...</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: ALL 4 PRIVATE FLOWS -->
+    <section class="panel" id="tab-flows">
+      <div class="split-2">
+        <div class="card">
+          <div class="card-head">
+            <h2>BNB Chain Private Checkout &amp; Payout Builder</h2>
+            <span class="badge gold">4 Official Hinkal Patterns</span>
+          </div>
+          <div class="flow-pills" id="flowPills">
+            <button class="flow-pill active" data-flow="public_to_private" type="button">1. Public → Private<small>POST /deposit</small></button>
+            <button class="flow-pill" data-flow="private_to_private" type="button">2. Private → Private<small>POST /transfer</small></button>
+            <button class="flow-pill" data-flow="private_to_public" type="button">3. Private → Public<small>POST /withdraw</small></button>
+            <button class="flow-pill" data-flow="public_to_public" type="button">4. Public → Public<small>POST /private-send</small></button>
+          </div>
+
+          <div class="form-grid">
+            <label>Use Case Template
+              <select id="useCaseSelect" class="input">
+                <option value="creator_payout">Creator / Contractor Payroll (USDT on BSC)</option>
+                <option value="merchant_checkout">Merchant Checkout Invoice (USDC on BSC)</option>
+                <option value="treasury_split">Multi-Recipient Treasury Split (private_send)</option>
+                <option value="agent_settlement">AI Agent Vendor Payment (FDUSD on BSC)</option>
+              </select>
+            </label>
+            <label>Shielded Asset (Live Chain 56)
+              <select id="assetSelect" class="input">
+                <option value="USDT">USDT (0x55d3...7955)</option>
+                <option value="USDC">USDC (0x8AC7...580d)</option>
+                <option value="FDUSD">FDUSD (0xc5f0...16409)</option>
+                <option value="BNB">BNB (Native 0x0000...0000)</option>
+              </select>
+            </label>
+            <label>Amount
+              <input id="amountInput" class="input" type="number" step="0.01" min="1" value="250" />
+            </label>
+            <label>Recipient (Public 0x or Shielded Handle)
+              <input id="recipientInput" class="input mono" type="text" value="0x71C7656EC7ab88b098defB751B7401B5f6d8976F" />
+            </label>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn primary" id="buildFlowBtn" type="button">Build &amp; Sign Enclave Request (Dry-Run)</button>
+            <button class="btn green" id="createLiveSessionBtn" type="button">Create Live Hinkal Session (MetaMask)</button>
+          </div>
+
+          <div class="codebox-label">Compiled <code>api.hinkal.io</code> Request + WebCrypto <code>x-hinkal-request-signature</code></div>
+          <pre class="codebox" id="flowPayloadOut">Click "Build &amp; Sign Enclave Request" to inspect the exact Hinkal API payload &amp; request signature...</pre>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>On-Chain Observer vs. Authorized Participant View</h2>
+            <span class="badge cyan" id="flowPatternBadge">Public → Private</span>
+          </div>
+          <p class="hint" id="flowNarrative">Shields public BSC ERC-20 or BNB funds into Hinkal's UTXO commitment pool (`Hinkal.sol` `0x7cb6...Cfa4`) so subsequent contractor payouts cannot be traced back to the company treasury.</p>
+
+          <div class="compare-grid">
+            <div class="compare-box danger">
+              <h3>Public BscScan Observer Sees</h3>
+              <ul id="observerSeesList"></ul>
+            </div>
+            <div class="compare-box safe">
+              <h3>Hidden by Hinkal ZK Pool &amp; Enclave</h3>
+              <ul id="hiddenDetailsList"></ul>
+            </div>
+          </div>
+
+          <div class="codebox-label">Execution Receipt &amp; Selective Disclosure Audit Trail</div>
+          <div class="receipt-list" id="receiptList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: @HINKAL/MCP & PRIVACY DESIGN -->
+    <section class="panel" id="tab-mcp">
+      <div class="split-2">
+        <div class="card">
+          <div class="card-head">
+            <h2><code>@hinkal/mcp@0.0.8</code> AI-Agent Tool Workbench</h2>
+            <span class="badge green">MCP JSON-RPC 2.0</span>
+          </div>
+          <p class="hint">Simulate and inspect real <code>@hinkal/mcp</code> tool calls for autonomous BNB Chain AI agents (payroll, private checkout, enclave attestation, and <code>private_send</code> routing) without exposing raw wallet keys to the LLM.</p>
+          <div class="form-grid">
+            <label>MCP Tool
+              <select id="mcpToolSelect" class="input">
+                <option value="verify_enclave_attestation">verify_enclave_attestation (Live AMD SEV)</option>
+                <option value="get_bsc_shielded_tokens">get_bsc_shielded_tokens (Live 50 Tokens)</option>
+                <option value="private_send">private_send (Public → Public Private Routing)</option>
+                <option value="deposit">deposit (Public → Private Shielding)</option>
+                <option value="private_transfer">private_transfer (Private → Private UTXO)</option>
+                <option value="withdraw">withdraw (Private → Public Relayed)</option>
+              </select>
+            </label>
+            <label>Agent Policy Cap (USD)
+              <input id="mcpCapInput" class="input" type="number" value="500" />
+            </label>
+          </div>
+          <div class="btn-row">
+            <button class="btn primary" id="runMcpBtn" type="button">Execute MCP Tool Call</button>
+            <button class="btn" id="copyMcpCfgBtn" type="button">Copy MCP Client Config</button>
+          </div>
+          <div class="codebox-label">JSON-RPC 2.0 Request / Live Response</div>
+          <pre class="codebox" id="mcpOutput">Select a tool and run an MCP call...</pre>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>Privacy Boundary Matrix &amp; Known Limits</h2>
+            <span class="badge gold">Honest Threat Model</span>
+          </div>
+          <table class="tbl compact">
+            <thead>
+              <tr><th>Flow Pattern</th><th>Protected On-Chain</th><th>Public / Boundary Limit</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Public → Private</strong><br/><code>POST /deposit</code></td>
+                <td>Shielded UTXO owner, future spend graph, post-deposit balance</td>
+                <td>Initial funding wallet, token &amp; deposit amount visible on BscScan</td>
+              </tr>
+              <tr>
+                <td><strong>Private → Private</strong><br/><code>POST /transfer</code></td>
+                <td>Sender, recipient, amount, asset relation (ZK commitment)</td>
+                <td>Pool contract call timestamp &amp; gas relayer tx visible</td>
+              </tr>
+              <tr>
+                <td><strong>Private → Public</strong><br/><code>POST /withdraw</code></td>
+                <td>Source treasury wallet, shielded balance &amp; deposit origin</td>
+                <td>Final recipient address &amp; withdrawn amount visible; timing correlation minimized via relayer batching</td>
+              </tr>
+              <tr>
+                <td><strong>Public → Public</strong><br/><code>POST /private-send</code></td>
+                <td>Breaks deterministic on-chain link between payer &amp; payee</td>
+                <td>Payer deposit and payee receipt exist on-chain; hardware-attested AMD SEV enclave routes via shielded pool</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="codebox-label">Drop-In MCP Config (Claude / Cursor / Antigravity)</div>
+          <pre class="codebox" id="mcpConfigBox">{
+  "mcpServers": {
+    "hinkal": {
+      "command": "npx",
+      "args": ["-y", "@hinkal/mcp@0.0.8"],
+      "env": { "HINKAL_DEFAULT_CHAIN_ID": "56" }
+    }
+  }
+}</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: LIVE VERIFICATION SUITE -->
+    <section class="panel" id="tab-tests">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>Live End-to-End Verification Suite</h2>
+            <p class="hint">Executes real assertions against BNB Chain Mainnet (`Chain 56`), `api.hinkal.io`, GCP AMD SEV attestation JWT claims, WebCrypto request signing, all 4 Hinkal flow compilers, and `@hinkal/mcp` JSON-RPC dispatch.</p>
+          </div>
+          <div class="top-actions">
+            <span class="badge green" id="testsSummaryBadge">Running...</span>
+            <button class="btn primary" id="rerunTestsBtn" type="button">Re-Run All 12 Tests</button>
+          </div>
+        </div>
+        <div class="test-list" id="testsList"></div>
+      </div>
+    </section>
+  </div>
+
+  <script src="hinkal.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
